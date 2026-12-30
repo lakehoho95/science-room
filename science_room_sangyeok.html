@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>밤 아홉 시의 과학실</title>
+<meta name="claude:search" content="중학교 과학 수업용 한국어 웹 방탈출 게임. 짧은 오프닝 애니메이션으로 시작해, 과학 시간에 잠들었다가 밤의 과학실에 혼자 남은 학생이 되어 소문의 정체를 밝히고 탈출한다. 답안 채점, 용수철, 마찰력, 부력, 합력 등 힘 단원 개념과 암호, 사진 맞추기, 논리 퍼즐을 함께 푼다. 인체 모형 등이 가끔 놀라게 하며 이 연출은 끌 수 있다. 달빛 비치는 남보라색 교실 그림 화면. escape room, 포인트 앤 클릭, 힘과 운동.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#25284a;--deep:#15172f;--ink:#f4f3ea;--soft:#c3c5df;--glow:#d6f36b;--paper:#f6f2e3;--dark:#23243b}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip;touch-action:manipulation}
+h1,h2,h3{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;line-height:1.2;margin:0}
+button{font:inherit;color:inherit;min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:#3d4273;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:hover{background:#4c528a}button.go{background:var(--glow);color:#20260a;font-weight:700}button.go:hover{background:#e4fb8c}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;max-width:1240px;margin:auto}
+header h1{font-size:25px;flex:1 1 180px}
+#time{font-variant-numeric:tabular-nums;font-size:18px;padding-inline:8px}
+main{display:grid;gap:16px 22px;max-width:1240px;margin:auto;padding:4px 20px 20px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 270px}}
+#stage{position:relative;width:100%;max-width:max(320px,calc((100vh - 235px)*1.333));margin:auto;border-radius:12px;overflow:hidden;background:var(--deep);box-shadow:0 0 0 8px var(--deep);-webkit-user-select:none;user-select:none}
+#stage svg{display:block;width:100%;height:auto}
+.hot{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.hot:hover .o,.hot:focus-visible .o{stroke:#fff;stroke-width:4}
+.o{fill:transparent;stroke:transparent}
+.turn{position:absolute;bottom:92px;height:48px;background:#15172fe0}
+#prev{left:8px}#next{right:8px}
+#msg{margin:0;padding:12px 16px;min-height:76px;background:var(--deep)}
+#cover{position:absolute;left:6%;top:8%;width:min(58%,430px)}
+#cover h2{font-size:clamp(27px,5.4vw,50px)}#cover p{margin:10px 0 14px;font-size:clamp(14px,2vw,17px)}
+#stage{container-type:inline-size}#cover p span{display:block;text-wrap:balance}#cover h2.one{white-space:nowrap;font-size:clamp(20px,4vw,38px);font-size:clamp(20px,5.6cqw,46px)}
+#cover button{margin:0 6px 6px 0}
+#skip{left:8px}
+/* 오프닝: 기본 모양이 마지막 장면이고, 움직임은 그 앞을 채운다 */
+.fade{animation:fade .7s both}@keyframes fade{from{opacity:0}}
+.nod{transform-origin:400px 600px;transform:rotate(9deg);animation:nod 6s ease-in-out both}@keyframes nod{0%,15%{transform:none}35%{transform:rotate(6deg)}42%{transform:rotate(-1deg)}70%{transform:rotate(9deg)}76%{transform:rotate(3deg)}100%{transform:rotate(9deg)}}
+.arm{transform-origin:236px 262px;animation:arm 1.6s ease-in-out infinite alternate}@keyframes arm{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.zz{animation:zz 2.4s ease-out infinite}.zz+.zz{animation-delay:.8s}.zz+.zz+.zz{animation-delay:1.6s}@keyframes zz{from{opacity:0;transform:translate(-14px,26px)}40%{opacity:1}to{opacity:0;transform:translate(16px,-34px)}}
+.lidt{animation:lidt 4.4s ease-in both}.lidb{animation:lidb 4.4s ease-in both}
+@keyframes lidt{0%{transform:translateY(-430px)}25%{transform:translateY(-170px)}40%{transform:translateY(-330px)}62%{transform:translateY(-90px)}74%{transform:translateY(-200px)}100%{transform:none}}
+@keyframes lidb{0%{transform:translateY(430px)}25%{transform:translateY(200px)}40%{transform:translateY(340px)}62%{transform:translateY(110px)}74%{transform:translateY(220px)}100%{transform:none}}
+.opent{transform:translateY(-440px);animation:opent 4.2s ease-out both}.openb{transform:translateY(440px);animation:openb 4.2s ease-out both}
+@keyframes opent{0%,12%{transform:none}30%{transform:translateY(-110px)}42%{transform:translateY(-10px)}66%{transform:translateY(-190px)}74%{transform:translateY(-120px)}100%{transform:translateY(-440px)}}
+@keyframes openb{0%,12%{transform:none}30%{transform:translateY(110px)}42%{transform:translateY(10px)}66%{transform:translateY(190px)}74%{transform:translateY(120px)}100%{transform:translateY(440px)}}
+.sun{transform:translateY(330px);animation:sun 5.5s ease-in both}@keyframes sun{0%{transform:none}65%,100%{transform:translateY(330px)}}
+.moon{animation:moon 5.5s ease-out both}@keyframes moon{0%,45%{transform:translateY(300px)}100%{transform:none}}
+.dusk{opacity:0;animation:dusk 5.5s both}@keyframes dusk{0%,15%{opacity:0}42%{opacity:1}72%,100%{opacity:0}}
+.nite{animation:nite 5.5s both}@keyframes nite{0%,38%{opacity:0}80%,100%{opacity:1}}
+.mh{transform:rotate(2520deg);animation:mh 5.5s ease-in-out both}@keyframes mh{from{transform:rotate(60deg)}}
+.hh{transform:rotate(270deg);animation:hh 5.5s ease-in-out both}@keyframes hh{from{transform:rotate(65deg)}}
+.slam{animation:slam .5s 1.5s linear}@keyframes slam{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.off{opacity:0;animation:off .1s 1.5s backwards}@keyframes off{from{opacity:1}}
+.pop{transform-origin:300px 150px;animation:pop .35s 1.5s backwards}@keyframes pop{from{opacity:0;transform:scale(.3)}70%{transform:scale(1.15)}}
+.eyes{animation:eyes 1.2s backwards}@keyframes eyes{0%,50%{opacity:0}100%{opacity:1}}
+.ghost{animation:ghost 3s ease-in-out infinite alternate}@keyframes ghost{from{opacity:.25}to{opacity:1}}
+.step{animation:stp .3s backwards}@keyframes stp{from{opacity:0}}
+/* 놀라는 연출 */
+.eyesvg .pu{transition:transform .05s linear}.look .pu{transform:translate(3.6px,0)}.look>g:nth-child(3n) .pu{transform:translate(-3.6px,0)}.look>g:nth-child(4n) .pu{transform:translate(3px,-2px)}
+.look .pu.sm{transform:translate(1.7px,0)}.look>g:nth-child(3n) .pu.sm{transform:translate(-1.7px,0)}
+.wave{transform-origin:614px 184px;animation:wave .55s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.peek{transform:translateY(80px);transition:transform .5s ease-out}.peek.up{transform:none}
+#cctv{position:fixed;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px}#cctv>svg{width:min(100%,460px);margin:0;filter:none}#cctv p{margin:0;background:#15172f;color:#f4f3ea;padding:12px 18px;border-radius:8px}
+footer{text-align:center;padding:4px 16px 24px;font-size:17px;color:var(--soft)}
+@media(max-width:560px){header h1{flex-basis:100%}#time{flex:1;padding:0}#cover{width:66%;top:4%}#cover p{line-height:1.35;margin:5px 0 7px}}
+</style>
+<header><h1>밤 아홉 시의 과학실</h1><span id="time" aria-label="경과 시간">00:00</span><button id="hint">힌트</button><button id="reset">처음부터</button></header>
+<main>
+<section id="stage" aria-label="게임 화면"><div id="scene"></div><div id="cover"></div>
+<button class="turn" id="skip" hidden>건너뛰기</button><button class="turn" id="prev"></button><button class="turn" id="next"></button>
+<p id="msg" aria-live="polite"></p></section>
+<style>
+aside{display:grid;gap:18px;align-content:start}aside h2{font-size:20px;margin-bottom:8px}
+#bag{display:flex;flex-wrap:wrap;gap:8px}#bag p{margin:0;color:var(--soft)}
+#bag button{background:var(--paper);color:var(--dark)}#bag button:hover{background:#fff}
+textarea,input[type=text]{display:block;width:100%;font:inherit;color:var(--dark);background:var(--paper);border:0;border-radius:8px;padding:12px}textarea{min-height:130px;resize:vertical}
+</style>
+<aside><div><h2>소지품</h2><div id="bag"></div></div>
+<div><h2><label for="memo">메모장</label></h2><textarea id="memo" placeholder="찾은 단서를 적어 두세요"></textarea></div></aside>
+</main>
+<footer>산격중학교</footer>
+<style>
+dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:12px;padding:22px;background:var(--paper);color:var(--dark);-webkit-overflow-scrolling:touch}
+dialog::backdrop{background:#0b0c1ccc}
+dialog h2{font-size:26px;margin-bottom:10px}dialog h3{font-size:19px;margin:14px 0 4px}dialog p{margin:10px 0}
+dialog button{background:#dcd8ea}dialog button:hover{background:#cbc5e0}
+dialog button[aria-pressed=true]{background:#3d4273;color:#fff}
+dialog svg{display:block;max-width:100%;margin:auto}
+.end{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dial{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.dial div{display:grid;text-align:center;width:60px}.dial button{padding:0}
+.dial output{font:40px/1.4 Jua,sans-serif;background:var(--deep);color:var(--glow)}
+.say{min-height:1.6em;font-weight:700;color:#a02c4e}
+.pc{background:#2f6f8f;border-radius:8px;padding:14px;min-height:250px;color:#fff}
+.pc nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pc nav button{color:var(--dark)}.pc nav b{font-size:18px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.files button{background:transparent;color:#fff;padding:8px 4px;overflow-wrap:anywhere;line-height:1.35;font-size:15px;align-self:start}.files button:hover{background:#ffffff2a}
+.files svg{margin-bottom:6px}
+.win{background:#fff;color:var(--dark);border-radius:6px;padding:14px}
+.win table{border-collapse:collapse;width:100%}.win td,.win th{border:1px solid #9a9bb0;padding:6px;text-align:center}
+.q{border-top:1px solid #b9b9c9;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.q p{margin:0}.q i{font-style:normal;color:#24509c;font-weight:700}.q div:last-child{display:flex;gap:6px}
+.q button{width:46px;padding:0;font-size:20px;font-weight:700}.q button[aria-pressed=true]{background:#c02a4b}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(100%,380px);margin:12px auto}
+.tiles button{padding:0;border-radius:0;aspect-ratio:1;overflow:hidden;background:none}.tiles svg{width:100%;height:100%;transition:transform .2s}
+.tiles.ok{gap:0;pointer-events:none}
+.bot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:#5b4650;padding:12px 8px 0;border-bottom:12px solid #7d6068}
+.bot button{background:none;padding:0}.bot button[aria-pressed=true]{background:#ffffff44}
+.pad{display:grid;grid-template-columns:repeat(3,60px);gap:6px;justify-content:center}.pad button{height:54px;padding:0;font-size:24px}
+.brk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#5e647d;padding:12px;border-radius:8px}
+.brk button{height:100px;padding:4px 0;background:#262a44;color:#fff;font-size:15px}.brk button[aria-pressed=true]{background:var(--glow);color:#20260a}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}.cal span{padding:8px 0;background:#fff;min-height:52px;line-height:1.2}.cal small{display:block;font-size:13px;color:#a02c4e}
+li{margin:6px 0}
+</style>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>{
+/* ===== 선생님이 바꿀 수 있는 값 ===== */
+const LOCKER='427';        // 분실물 사물함: 고양이, 부엉이, 박쥐 수 (포스터 그림과 함께 바꿀 것)
+const PASS='NEWTON';       // 컴퓨터 암호 (영문 대문자)
+const BIRTHDAY='0101';     // 시험 폴더 암호 (선생님 생일, 탈출과 무관한 함정)
+const EXAM_DAY='17';       // 달력의 시험 날짜
+const EXAM=[               // [배점, 문제, 학생 답, 맞았는가, 해설]
+[10,'힘의 3요소를 쓰시오.','힘의 크기, 힘의 방향, 힘의 작용점',1,'힘의 3요소는 크기, 방향, 작용점이다.'],
+[15,'한 물체에 오른쪽으로 5 N, 왼쪽으로 3 N의 힘이 동시에 작용한다. 합력은?','오른쪽으로 8 N',0,'방향이 반대인 두 힘의 합력은 큰 힘에서 작은 힘을 뺀다. 오른쪽으로 2 N이다.'],
+[15,'움직이는 물체에 작용하는 알짜힘이 0이면 물체는 어떻게 운동하는가?','힘이 없으니 곧 멈춘다.',0,'알짜힘이 0이면 움직이던 물체는 같은 빠르기로 똑바로 계속 움직인다.'],
+[12,'같은 바닥에서 상자 위에 책을 더 올리고 밀면 마찰력의 크기는?','커진다.',1,'물체가 무거울수록 마찰력이 크다.'],
+[14,'지구 반대편에 서 있는 사람에게 작용하는 중력의 방향은?','지구 중심 방향',1,'중력은 어디에서나 지구 중심 방향으로 작용한다.'],
+[16,'지구에서 질량이 6 kg인 물체를 달에 가져가면 질량은?','달의 중력은 지구의 1/6이므로 1 kg',0,'질량은 장소가 바뀌어도 변하지 않으므로 6 kg이다. 1/6이 되는 것은 무게이다.'],
+[18,'물에 떠 있는 물체를 손으로 눌러 더 많이 잠기게 하면 부력의 크기는?','커진다.',1,'물에 잠긴 부피가 클수록 부력이 크다.']];
+const BAGS=[['별',4,'#d8506a','★'],['달',7,'#4b83c9','●'],['산',3,'#d9a72e','▲']]; // 주머니 무게(N)
+const DIRS='→↓←↑';         // 방향 자물쇠
+const GLOW={star:2,moon:8,rocket:6,planet:5}, DOOR=['star','moon','rocket','planet'];
+const BRK=['환풍기','냉장고','전자문','콘센트','조명'];
+/* ================================== */
+const SCORE=EXAM.reduce((a,q)=>a+q[0]*q[3],0),PREP=EXAM_DAY+SCORE;
+const $=i=>document.getElementById(i),dlg=$('dlg'),D=s=>dlg.querySelector(s),DA=s=>[...dlg.querySelectorAll(s)],KEY='night-lab-escape-v1';
+const ROT=[1,2,3,3,1,2,2,3,1],COL={g:['#4fa36b','초록'],r:['#cf4b55','빨강'],b:['#4b83c9','파랑'],y:['#e0b53c','노랑'],p:['#8a62b8','보라'],w:['#e9ecef','하양']},PHOTO=['b','y','r','g'];
+const fresh=()=>({on:0,done:0,wall:0,t:0,hints:0,lv:{},memo:'',torch:0,board:0,login:0,gr:Array(7).fill(-1),prep:0,drawer:0,rot:[...ROT],photo:0,box:0,load:[1,1],floor:1,shelf:0,tank:0,safe:0,cat:0,power:0,light:0,pose:0,refl:0,eyes:0});
+let S=fresh(),timer=0,scary=1,et=0;try{scary=localStorage.getItem(KEY+'-calm')?0:1}catch{}
+
+/* ---------- 그림 ---------- */
+const g=(x,y,s,b)=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;
+const cat=(c='#2a2b3d',e='#d6f36b')=>`<path d="M-20-10l-3-22 15 10h16l15-10-3 22q4 26-20 26t-20-26z" fill="${c}"/><ellipse cx="-9" cy="-5" rx="5" ry="6" fill="${e}"/><ellipse cx="9" cy="-5" rx="5" ry="6" fill="${e}"/><path class="pu" d="M-9-10v10M9-10v10" stroke="#15172f" stroke-width="3"/><path d="M-3 4h6l-3 4z" fill="#e88a9a"/><path d="M-12 7l-14-2M-12 9l-13 4M12 7l14-2M12 9l13 4" stroke="#aaa" stroke-width="1.3"/>`;
+const owl='<path d="M-18-22q18 8 36 0 6 44-18 44t-18-44z" fill="#8a6748"/><circle cx="-8" cy="-7" r="8" fill="#f6f2e3"/><circle cx="8" cy="-7" r="8" fill="#f6f2e3"/><g class="pu"><circle cx="-8" cy="-7" r="4" fill="#23243b"/><circle cx="8" cy="-7" r="4" fill="#23243b"/></g><path d="M-3 0h6l-3 7z" fill="#e0b53c"/>';
+const bat='<path d="M0-8l4-6 2 7q10-10 24-7-8 6-6 14-8-4-12 2-6-4-12 6-6-10-12-6-4-6-12-2 2-8-6-14 14-3 24 7l2-7z" fill="#4b4170"/><circle cx="-4" cy="-3" r="3.4" fill="#fff"/><circle cx="4" cy="-3" r="3.4" fill="#fff"/><g class="pu sm"><circle cx="-4" cy="-3" r="1.7" fill="#15172f"/><circle cx="4" cy="-3" r="1.7" fill="#15172f"/></g>';
+const moth='<path d="M0 0q-20-24-22-4 4 14 22 6 18 8 22-6-2-20-22 4z" fill="#b99b83"/><path d="M0-8v18" stroke="#6b5140" stroke-width="4"/>';
+const SHAPE={star:'<path d="M0-20l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/>',moon:'<path d="M6-20a20 20 0 1 0 12 32A17 17 0 0 1 6-20z"/>',rocket:'<path d="M0-22q12 12 9 28h-18q-3-16 9-28zM-9 0l-8 12h9zM9 0l8 12h-9zM-4 9h8l-4 12z"/>',planet:'<circle r="12"/><path d="M-24 8Q0 14 24-8" fill="none" stroke="currentColor" stroke-width="4"/>'};
+const shape=(n,s=40)=>`<svg viewBox="-26 -26 52 52" width="${s}" height="${s}" fill="currentColor" color="currentColor" style="display:inline-block;margin:0">${SHAPE[n]}</svg>`;
+const SN={star:'별',moon:'달',rocket:'로켓',planet:'행성'};
+const bottle=(c,x=0,y=0,s=1)=>g(x,y,s,`<rect x="-7" y="-46" width="14" height="10" rx="2" fill="#8f7a6b"/><path d="M-6-38h12v10l12 10v20h-36v-20l12-10z" fill="#dfe6ee" opacity=".75"/><path d="M-15-14h30v13h-30z" fill="${COL[c][0]}" stroke="#23243b" stroke-width="1"/>`);
+const hot=(id,label,x,y,w,h,art='')=>`<g class="hot" data-h="${id}" role="button" tabindex="0" aria-label="${label}">${art}<rect class="o" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/></g>`;
+const defs=`<defs><linearGradient id="nsky" x2="0" y2="1"><stop stop-color="#1a1d42"/><stop offset="1" stop-color="#4c5590"/></linearGradient><linearGradient id="nw" x2="0" y2="1"><stop stop-color="#565c93"/><stop offset="1" stop-color="#6d74a8"/></linearGradient><radialGradient id="ng"><stop stop-color="#e9ffa0" stop-opacity=".7"/><stop offset="1" stop-color="#d6f36b" stop-opacity="0"/></radialGradient></defs>`;
+const room=`<rect width="800" height="600" fill="url(#nw)"/><rect y="330" width="800" height="150" fill="#4a5085"/><path d="M0 330H800" stroke="#8188ba" stroke-width="5"/><rect y="478" width="800" height="122" fill="#a07f6b"/><path d="M0 478h800M0 516h800M0 560h800M120 478v38M330 478v38M560 478v38M230 516v44M470 516v44M690 516v44" stroke="#7c5f53" stroke-width="3"/>`;
+const shade=()=>{const o=S.light?0:S.power?.72:S.torch?.3:.52;return`<rect width="800" height="600" fill="#0d0f28" opacity="${o}" pointer-events="none"/>`};
+const glow=(n,x,y)=>S.power&&!S.light?`<g pointer-events="none" color="#d6f36b" fill="#d6f36b"><circle cx="${x+22}" cy="${y}" r="80" fill="url(#ng)" opacity=".55"/>${g(x-14,y,1.15,SHAPE[n])}<text x="${x+22}" y="${y+18}" font-size="52" font-family="Jua,sans-serif">${GLOW[n]}</text></g>`:'';
+const door=(x,t,c,led)=>`<rect x="${x-6}" y="124" width="138" height="356" fill="#343964"/><rect x="${x}" y="130" width="126" height="350" fill="${c}"/><rect x="${x+20}" y="152" width="86" height="96" rx="3" fill="#2a2e58"/><path d="M${x+28} 238l50-78" stroke="#59609a" stroke-width="8"/><rect x="${x+16}" y="266" width="94" height="28" rx="3" fill="#f6f2e3"/><text x="${x+63}" y="287" text-anchor="middle" font-size="18" fill="#23243b" font-family="Jua,sans-serif">${t}</text><rect x="${x+84}" y="312" width="30" height="46" rx="4" fill="#23243b"/><circle cx="${x+99}" cy="324" r="5" fill="${led}"/><path d="M${x+90} 346h18" stroke="#d9d9e6" stroke-width="7" stroke-linecap="round"/>`;
+function wallA(){return room+
+hot('exit','복도로 나가는 문',20,122,142,358,door(28,'복도','#b98a5e',S.power?'#d6f36b':'#565a6d'))+
+hot('calendar','달력',172,92,72,96,`<rect x="176" y="96" width="64" height="86" fill="#f6f2e3"/><rect x="176" y="96" width="64" height="20" fill="#cf4b55"/>${Array.from({length:15},(_,i)=>`<rect x="${182+i%5*11}" y="${124+(i/5|0)*17}" width="7" height="8" fill="${i===8?'#cf4b55':'#9a9bb0'}"/>`).join('')}`)+
+hot('switch','전등 스위치',172,226,64,74,`<rect x="186" y="238" width="36" height="50" rx="4" fill="#f6f2e3"/><rect x="196" y="${S.light?246:262}" width="16" height="18" rx="2" fill="#8d90aa"/>`)+
+hot('board','칠판',256,62,374,184,`<rect x="258" y="64" width="370" height="178" fill="#9b7657"/><rect x="268" y="74" width="350" height="156" fill="#2f5a50"/><text x="286" y="${scary&&S.prep?110:104}" font-size="${scary&&S.prep?32:19}" fill="#e9efe6" font-family="Jua,sans-serif">${scary&&S.prep?'아직 안 갔네?':'오늘의 할 일: 채점, 정리, 퇴근'}</text>${S.torch?'<g stroke="#cfe0d6" stroke-width="3" opacity=".75"><path d="M320 130v80M350 130v80M294 156h82M294 184h82M430 130v80M460 130v80M404 156h82M404 184h82M510 140l60 60M570 140l-60 60"/></g>':'<path d="M300 150q90 36 260 6M310 190q110-30 240 8" stroke="#4a7468" stroke-width="22" fill="none" opacity=".5"/>'}<rect x="258" y="238" width="370" height="10" fill="#7d5c44"/>`)+
+hot('prepdoor','준비실 문',644,122,142,358,door(652,'준비실','#7f8fb3',S.prep?'#d6f36b':'#cf4b55'))+
+`<ellipse cx="444" cy="492" rx="190" ry="12" fill="#6b4f47"/><rect x="272" y="366" width="344" height="18" rx="3" fill="#c99a6f"/><rect x="288" y="384" width="312" height="106" fill="#a37450"/><rect x="306" y="398" width="276" height="78" fill="#8f633f"/>`+
+hot('pc','선생님 노트북',366,254,160,112,`<rect x="374" y="262" width="142" height="92" rx="6" fill="#23243b"/><rect x="382" y="270" width="126" height="76" fill="${S.login?'#4a9bbd':'#3b7f9e'}"/>${S.login?[0,1,2].map(i=>`<rect x="${392+i*26}" y="280" width="17" height="14" rx="2" fill="#f1d27a"/>`).join(''):'<circle cx="445" cy="296" r="11" fill="#cfe6f0"/><rect x="418" y="316" width="54" height="12" fill="#f6f2e3"/>'}<path d="M362 354h166l10 12H352z" fill="#9a9db5"/><rect x="486" y="262" width="30" height="28" fill="#f1e06a"/>`)+
+`<path d="M560 366v-26h26v26z" fill="#cf4b55"/><path d="M586 346h9v12h-9" fill="none" stroke="#cf4b55" stroke-width="5"/>`+shade()+
+(S.light||S.power?'':'<path d="M382 270h126v76H382z" fill="#6fd0f2" opacity=".25" pointer-events="none"/>')+glow('moon',330,150)+glow('planet',500,180)}
+/* 인체 모형: p는 자세, c는 뼈 색, e는 눈빛 */
+const bone=(p=0,c='#eceadb',e='',hat='#cf4b55')=>{const a=[0,9,-13,-13,16,0][p]||0,eye=e||(p>1?'#f6f2e3':''),dx=[0,0,-2.5,2.5,2.5,0][p]||0;
+const R=p===9?`<path d="M590 214l24-30" /><path class="wave" d="M614 184l2-44M616 142l-8-12M616 142v-15M616 142l8-12"/>`:p===3?'<path d="M590 214l16 44 32-22"/>':p===4?'<path d="M590 214l-14 40-26 6"/>':'<path d="M590 214l8 60-6 54"/>',L=p>=4&&p<9?'<path d="M530 214l-20 40-26-20"/>':'<path d="M530 214l-8 60 6 54"/>';
+return`<path d="M560 200v130" stroke="${c}" stroke-width="10" stroke-dasharray="9 3"/><path d="M530 214h60M534 232q26 12 52 0M536 250q24 12 48 0M540 268q20 10 40 0" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${L}${R}<path d="M542 330q18 22 36 0zM548 340l-4 62 2 62M572 340l4 62-2 62"/></g><g transform="rotate(${a} 560 186)"><path d="M538 146q22-24 44 0 4 24-12 30v10h-20v-10q-16-6-12-30z" fill="${c}"/><circle cx="551" cy="158" r="6" fill="#15172f"/><circle cx="569" cy="158" r="6" fill="#15172f"/>${eye?`<circle cx="${551+dx}" cy="158" r="2.2" fill="${eye}"/><circle cx="${569+dx}" cy="158" r="2.2" fill="${eye}"/>`:''}<path d="M560 165l-3 6h6zM552 177h16M556 175v5M560 175v5M564 175v5" stroke="#15172f" stroke-width="1.4" fill="#15172f"/><path d="M540 140l22-24 24 22z" fill="${hat}"/></g>`};
+function wallB(){return room+
+hot('window','창문',36,62,206,222,`<rect x="38" y="64" width="200" height="216" fill="#dcdfef"/><rect x="50" y="76" width="176" height="192" fill="url(#nsky)"/><circle cx="178" cy="124" r="26" fill="#f4f1cf"/><path d="M50 268v-50h40v-22h50v30h44v-14h42v56z" fill="#14162f"/><path d="M102 210h8v8h-8zM118 210h8v8h-8zM194 226h8v8h-8z" fill="#f1d27a"/><path d="M138 76v192" stroke="#dcdfef" stroke-width="8"/>`)+
+hot('poster','밤 동물 포스터',268,62,180,160,`<rect x="272" y="66" width="172" height="152" fill="#2b2f5c"/><rect x="272" y="66" width="172" height="28" fill="#f1d27a"/><text x="358" y="87" text-anchor="middle" font-size="17" fill="#23243b" font-family="Jua,sans-serif">밤에 깨어 있는 동물</text>${g(310,130,.8,cat('#c9874f'))}${g(360,124,.7,owl)}${g(410,120,.8,bat)}${g(330,184,.8,bat)}${g(392,184,.8,cat('#d9d9e6'))}`)+
+hot('bone',scary&&S.refl?'빈 받침대':'인체 모형',512,132,96,348,`${scary&&S.refl?'':bone(scary?S.pose:0)}<rect x="520" y="466" width="80" height="14" fill="#343964"/>`)+
+hot('locker','분실물 사물함',632,122,144,358,`<rect x="636" y="126" width="136" height="354" fill="#7f8fb3"/>${[0,1,2].map(i=>`<rect x="644" y="${136+i*114}" width="120" height="104" rx="3" fill="${i===1&&S.torch?'#23243b':'#97a6c7'}"/>${i===1&&S.torch?'':`<path d="M668 ${154+i*114}h72M668 ${164+i*114}h72" stroke="#6c7ba0" stroke-width="4"/>`}`).join('')}${S.torch?'':'<rect x="672" y="298" width="64" height="24" rx="4" fill="#f1d27a"/><path d="M684 310h42" stroke="#23243b" stroke-width="10" stroke-dasharray="10 6"/>'}<text x="704" y="284" text-anchor="middle" font-size="18" fill="${S.torch?'#f6f2e3':'#23243b'}" font-family="Jua,sans-serif">분실물</text>`)+
+`<ellipse cx="350" cy="494" rx="170" ry="12" fill="#6b4f47"/><rect x="196" y="352" width="304" height="20" rx="3" fill="#dcdfef"/><rect x="210" y="372" width="276" height="118" fill="#8d93bd"/><path d="M430 352v-14h40v14zM442 338v-34l-16-22 12-9 26 34v31z" fill="#23243b"/><path d="M226 352l12-44v-14h16v14l12 44z" fill="#cfe3ea" opacity=".8"/><path d="M231 336h31l4 16h-40z" fill="#4fa36b"/>`+
+hot('drawer','실험대 서랍',256,384,184,72,`<rect x="260" y="388" width="176" height="64" rx="3" fill="${S.drawer?'#343964':'#b3b8d8'}"/>${S.drawer?'<path d="M252 420h192v40H252z" fill="#a4a9cd"/>':'<rect x="318" y="404" width="60" height="32" rx="5" fill="#f1d27a"/><path d="M328 420h40M348 410v20" stroke="#23243b" stroke-width="5"/>'}`)+
+shade()+(S.light?'':'<path d="M50 268L226 268 420 600 170 600z" fill="#b9c4ff" opacity=".13" pointer-events="none"/>')+glow('star',330,280)+glow('rocket',520,86)}
+const crate=(x,y,L)=>`${L[0]?`<path d="M${x+14} ${y-24}h52v24h-52zM${x+20} ${y-42}h44v18h-44z" fill="#4b83c9" stroke="#23243b" stroke-width="2"/>`:''}${L[1]?`<path d="M${x+84} ${y-16}h44" stroke="#23243b" stroke-width="8"/><rect x="${x+78}" y="${y-30}" width="16" height="30" rx="4" fill="#565a6d"/><rect x="${x+118}" y="${y-30}" width="16" height="30" rx="4" fill="#565a6d"/>`:''}<rect x="${x}" y="${y}" width="150" height="96" fill="#c08d5a"/><path d="M${x+6} ${y+6}h138v84h-138zM${x+6} ${y+6}l138 84M${x+6} ${y+32}h138M${x+6} ${y+62}h138" fill="none" stroke="#8f633f" stroke-width="7"/>`;
+function wallC(){return room+
+hot('shelf','약품장',34,76,206,406,`<rect x="34" y="76" width="206" height="404" fill="#8f633f"/><rect x="46" y="88" width="182" height="380" fill="#5b4650"/>${[['w','g','y','p'],['r','b','w','g'],['y','p','r','b']].map((r,i)=>r.map((c,k)=>bottle(c,70+k*45,188+i*100,.95)).join('')+`<rect x="46" y="${190+i*100}" width="182" height="10" fill="#8f633f"/>`).join('')}${S.shelf?'<rect x="46" y="400" width="182" height="68" fill="#15172f"/>':'<rect x="52" y="404" width="170" height="60" fill="#a37450"/>'}`)+
+(S.box?crate(250,386,[0,0]):hot('crate','무거운 나무 상자',56,352,160,138,crate(56,392,S.load)))+
+`<ellipse cx="450" cy="494" rx="130" ry="10" fill="#6b4f47"/><rect x="286" y="356" width="300" height="18" rx="3" fill="#dcdfef"/><path d="M552 374h18v112h-18zM404 374h18v112h-18z" fill="#8d93bd"/>`+
+hot('tank','물이 든 긴 통',312,150,60,206,`<rect x="312" y="150" width="60" height="206" rx="4" fill="#d5e9f2" opacity=".5"/><rect x="315" y="172" width="54" height="181" fill="#4b9cc0" opacity=".75"/>${S.tank?'':'<rect x="326" y="326" width="32" height="22" rx="10" fill="#e0b53c"/>'}<path d="M312 150v206h60V150" fill="none" stroke="#eef4f8" stroke-width="4"/>`)+
+hot('spring','용수철과 주머니',424,134,114,222,`<path d="M424 356h110M438 356V134h64" stroke="#343964" stroke-width="9" fill="none"/><path d="M500 138v10l-10 6 20 8-20 8 20 8-20 8 20 8-10 6v18" fill="none" stroke="#e6e8f3" stroke-width="4"/><rect x="522" y="140" width="16" height="180" fill="#f1d27a"/>${Array.from({length:12},(_,i)=>`<path d="M522 ${148+i*14}h8" stroke="#23243b" stroke-width="2"/>`).join('')}${BAGS.map((b,i)=>`<path d="M${452+i*24} 356q-12-22 6-26 16 4 6 26z" fill="${b[2]}"/>`).join('')}`)+
+hot('safe','작은 철제 상자',436,404,104,78,`<rect x="436" y="404" width="104" height="78" rx="5" fill="${S.safe?'#23243b':'#5e647d'}"/>${S.safe?'<path d="M436 404l-6-18h116l-6 18z" fill="#7a819c"/>':'<rect x="462" y="430" width="52" height="22" rx="3" fill="#f1d27a"/><path d="M470 441h36" stroke="#23243b" stroke-width="9" stroke-dasharray="8 6"/>'}`)+
+hot('breaker','차단기함',628,98,132,140,`<rect x="628" y="98" width="132" height="140" rx="5" fill="#aab0c9"/>${S.power?`<rect x="640" y="112" width="108" height="112" fill="#343964"/>${[0,1,2,3,4].map(i=>`<rect x="${646+i*20}" y="146" width="15" height="40" fill="#d6f36b"/>`).join('')}`:'<path d="M698 122l-22 42h18l-8 36 32-48h-20l12-30z" fill="#e0b53c"/><circle cx="744" cy="172" r="5" fill="#23243b"/>'}<path d="M694 98V0" stroke="#aab0c9" stroke-width="9"/>`)+
+`<rect x="606" y="338" width="176" height="146" fill="#a37450"/><path d="M694 346v130M616 346h156v130H616z" fill="none" stroke="#7c5637" stroke-width="5"/>`+
+(S.cat?'':hot('cat','어둠 속의 두 눈',636,248,116,90,`<path d="M640 338q-4-54 54-54t54 54z" fill="#2a2b3d"/>${g(694,280,1.25,cat())}`))+
+(S.cat?hot('cat','고양이',608,518,122,62,`<path d="M612 566q-2-46 44-46t42 46zM694 560q34 0 26-32" fill="#2a2b3d"/><path d="M694 560q34 0 26-32" fill="none" stroke="#2a2b3d" stroke-width="9" stroke-linecap="round"/>${g(642,526,1,cat())}<ellipse cx="590" cy="566" rx="20" ry="7" fill="#cf4b55"/>`):'')+
+shade()+(!S.light&&!S.cat?g(694,280,1.25,'<ellipse cx="-9" cy="-5" rx="5" ry="6" fill="#d6f36b"/><ellipse cx="9" cy="-5" rx="5" ry="6" fill="#d6f36b"/><path d="M-9-10v10M9-10v10" stroke="#15172f" stroke-width="3"/>').replace('<g ','<g pointer-events="none" '):'')}
+const cover=e=>`<g><rect width="800" height="600" fill="url(#nsky)"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*i*37+i*131)%800}" cy="${(i*i*53+i*71)%330}" r="${1+i%3*.7}" fill="#f4f1cf" opacity=".7"/>`).join('')}<circle cx="668" cy="108" r="52" fill="#f4f1cf"/><circle cx="650" cy="96" r="9" fill="#dcd8ae"/><circle cx="684" cy="124" r="13" fill="#dcd8ae"/>
+<path d="M0 430q200-60 420-20t380-30v220H0z" fill="#20234a"/><rect x="330" y="282" width="450" height="240" fill="#3b4075"/><rect x="318" y="268" width="474" height="18" fill="#50568f"/><rect x="520" y="216" width="80" height="56" fill="#50568f"/><circle cx="560" cy="243" r="19" fill="#f6f2e3"/><path d="M560 243v-14M560 243h-10" stroke="#23243b" stroke-width="3"/>
+${[0,1].map(r=>[0,1,2,3,4,5].map(c=>{const l=r===0&&c===4;return c>1&&c<4&&r?'':`<rect x="${350+c*71}" y="${308+r*102}" width="52" height="66" fill="${l?(e?'#f1d27a':'#d6f36b'):'#20234a'}"/><path d="M${376+c*71} ${308+r*102}v66" stroke="#50568f" stroke-width="4"/>`}).join('')).join('')}<circle cx="660" cy="341" r="110" fill="url(#ng)" opacity=".8"/>${e&&scary?`<clipPath id="wc"><rect x="634" y="308" width="52" height="66"/></clipPath><g clip-path="url(#wc)"><g class="peek"><g transform="translate(412 272.4) scale(.42)">${bone(9,'#23243b','#fff','#23243b')}</g></g></g>`:''}<rect x="506" y="416" width="106" height="106" fill="#20234a"/><path d="M559 416v106" stroke="#50568f" stroke-width="5"/>
+<path d="M0 520h800v80H0z" fill="#15172f"/>${e?`<path d="M190 560q-6-76 58-76t58 76zM300 552q42 0 32-44" fill="#0c0d1e"/><path d="M300 552q42 0 32-44" fill="none" stroke="#0c0d1e" stroke-width="13" stroke-linecap="round"/>${g(240,486,1.7,cat('#0c0d1e'))}`:g(240,520,1.1,cat('#0c0d1e'))}</g>`;
+
+/* ---------- 오프닝 ---------- */
+const kid=(x,c,b)=>`<path d="M${x-92} 600q0-96 92-96t92 96z" fill="${b}"/><path d="M${x-20} 474h40v44h-40z" fill="#e3b08f"/><path d="M${x-56} 440q-4-74 56-74t56 74q0 52-56 52t-56-52z" fill="${c}"/><path d="M${x-30} 384q30-22 62 4" fill="none" stroke="#fff" stroke-width="5" opacity=".18"/>`;
+const dayRoom=`<rect width="800" height="600" fill="#f4e6c1"/><rect y="400" width="800" height="200" fill="#d9ad7c"/><path d="M0 400h800" stroke="#b98a5e" stroke-width="8"/>
+<rect x="286" y="60" width="430" height="230" fill="#9b7657"/><rect x="298" y="72" width="406" height="206" fill="#2f6a58"/><text x="330" y="122" font-size="34" fill="#f4f7ef" font-family="Jua,sans-serif">힘과 운동</text><g stroke="#f4f7ef" stroke-width="4" fill="none"><path d="M340 230h320M430 230v-52h70v52M500 204h92M578 192l16 12-16 12"/></g><text x="606" y="194" font-size="24" fill="#f1e06a" font-family="Jua,sans-serif">5 N</text>
+<circle cx="90" cy="110" r="46" fill="#fff" stroke="#b98a5e" stroke-width="8"/><path d="M90 110l20-11M90 110l31-18" stroke="#23243b" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="110" r="4" fill="#23243b"/>
+<path d="M150 440q0-190 52-190h26q52 0 52 190z" fill="#fbfbf6"/><path d="M203 250l12 34 12-34z" fill="#4b83c9"/><path d="M215 290v150" stroke="#cfd3dc" stroke-width="4"/><circle cx="215" cy="208" r="38" fill="#e8b896"/><path d="M175 206q-4-48 40-48t40 48q-14-24-40-24t-40 24z" fill="#3a2f35"/><path d="M194 212h18v12h-18zM220 212h18v12h-18zM212 217h8" fill="none" stroke="#23243b" stroke-width="3"/><path d="M206 232q9 7 18 0" fill="none" stroke="#23243b" stroke-width="3"/>
+<g class="arm"><path d="M236 262q40 20 74-24" fill="none" stroke="#fbfbf6" stroke-width="26" stroke-linecap="round"/><circle cx="314" cy="234" r="12" fill="#e8b896"/><path d="M314 234l46-34" stroke="#8f633f" stroke-width="6"/></g><path d="M0 0h260L90 600H0z" fill="#fff6c9" opacity=".28"/>`;
+const lids=(a,b)=>`<path class="${a}" d="M-20-60h840v366q-420 90-840 0z" fill="#0b0c1c"/><path class="${b}" d="M-20 660h840V300q-420 90-840 0z" fill="#0b0c1c"/>`;
+const still=x=>x.replace(/ (data-h|role|tabindex|aria-label)="[^"]*"/g,'').replaceAll('class="hot"','');
+const FILM=[
+[6500,'5교시 과학 시간. 점심을 든든히 먹었더니 선생님 목소리가 점점 멀어진다.',()=>dayRoom+kid(140,'#4a3530','#5f86b8')+kid(660,'#2b2a33','#c9705f')+`<g class="nod">${kid(400,'#33272b','#6f9a7c')}</g>`+['Z','z','z'].map((z,i)=>`<g class="zz"><text x="${470+i*24}" y="${372-i*30}" font-size="${46-i*8}" fill="#4b5aa8" font-family="Jua,sans-serif">${z}</text></g>`).join('')],
+[5500,'딱 1분만… 눈을 감았다가… 뜨면… 되겠지…',()=>dayRoom+lids('lidt','lidb')],
+[7000,'한 시간, 두 시간… 아무도 나를 깨우지 않았다.',()=>`<rect width="800" height="600" fill="#5a5f94"/><g><svg x="70" y="70" width="400" height="440" viewBox="0 0 400 440"><rect width="400" height="440" fill="#9fd4ee"/><rect class="dusk" width="400" height="440" fill="#f2935f"/><rect class="nite" width="400" height="440" fill="url(#nsky)"/><g class="nite">${Array.from({length:26},(_,i)=>`<circle cx="${(i*i*37+i*71)%400}" cy="${(i*i*23+i*53)%260}" r="${1.5+i%3*.6}" fill="#f4f1cf"/>`).join('')}</g><g class="sun"><circle cx="130" cy="120" r="46" fill="#ffd45e"/></g><g class="moon"><circle cx="280" cy="110" r="42" fill="#f4f1cf"/><circle cx="268" cy="100" r="8" fill="#dcd8ae"/><circle cx="294" cy="124" r="11" fill="#dcd8ae"/></g><path d="M0 440v-90h70v-50h90v64h70v-34h80v52h90v58z" fill="#20234a"/></svg></g><path d="M70 70h400v440H70zM270 70v440" fill="none" stroke="#dcdfef" stroke-width="16"/><rect x="50" y="508" width="440" height="22" fill="#c5c9e2"/>
+<g transform="translate(640 230)"><circle r="104" cx="6" cy="9" fill="#3d4273"/><circle r="102" fill="#cf4b55"/><circle r="86" fill="#f6f2e3"/>${Array.from({length:12},(_,i)=>`<path d="M0-80V-${i%3?70:60}" transform="rotate(${i*30})" stroke="#23243b" stroke-width="${i%3?3:7}"/>`).join('')}<path class="hh" d="M0 0V-44" stroke="#23243b" stroke-width="11" stroke-linecap="round"/><path class="mh" d="M0 0V-68" stroke="#23243b" stroke-width="6" stroke-linecap="round"/><circle r="8" fill="#cf4b55"/></g><rect class="nite" width="800" height="600" fill="#0d0f28" opacity=".45" style="fill-opacity:.42"/>`],
+[6500,'…어? 여긴 과학실인데, 왜 이렇게 깜깜하지? 다들 어디 갔어?',()=>still(wallA())+lids('opent','openb')],
+[6000,'밤 9시. 학교 전기가 모두 꺼지고, 복도 문이 저절로 잠겼다.',()=>`<rect width="800" height="600" fill="#2b2f5c"/><rect y="560" width="800" height="40" fill="#4c3b3f"/><g class="slam"><g transform="translate(430 -40) scale(1.25)">${door(28,'복도','#8f6d50','#565a6d')}<circle class="off" cx="127" cy="324" r="7" fill="#d6f36b"/></g></g><g class="pop"><path d="M300 52l30 46 58-22-10 56 58 20-52 34 24 54-60-10-24 52-34-46-52 28 6-60-60-6 38-46-40-44 60-4-4-58 46 34z" transform="translate(-6 -8)" fill="#d6f36b"/><text x="300" y="168" text-anchor="middle" font-size="58" fill="#20260a" font-family="Jua,sans-serif">철컥!</text></g>`],
+[8000,'그러고 보니 이런 소문이 있었다. 밤 9시가 되면 과학실에서 숫자가 빛나고, 누군가의 발소리가 들린다고.',()=>`<rect width="800" height="600" fill="#0d0f28"/><g class="ghost" fill="#d6f36b" font-family="Jua,sans-serif"><text x="130" y="190" font-size="92">?</text><text x="590" y="150" font-size="70">?</text><text x="640" y="400" font-size="104">?</text></g>${[0,1,2,3,4,5].map(i=>`<g class="step" style="animation-delay:${.6+i*.55}s"><g transform="translate(${200+i*62} ${i%2?486:528}) rotate(80)" fill="#8088c4"><ellipse cy="6" rx="12" ry="10"/><circle cx="-13" cy="-7" r="5"/><circle cx="-4" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cx="14" cy="-6" r="5"/></g></g>`).join('')}<g class="eyes" style="animation-delay:4.2s">${g(400,290,3.4,'<ellipse cx="-11" cy="-5" rx="5" ry="6" fill="#d6f36b"/><ellipse cx="11" cy="-5" rx="5" ry="6" fill="#d6f36b"/><path d="M-11-10v10M11-10v10" stroke="#0d0f28" stroke-width="3"/>')}</g>`]];
+let film=-1,ft=0;
+function play(i){clearTimeout(ft);if(i>=FILM.length)return begin();if(i===0){S=fresh();$('memo').value=''}film=i;const[ms,t]=FILM[i];draw();say(t);if(i===0)$('next').focus({preventScroll:true});
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ft=setTimeout(()=>play(i+1),ms)}
+
+/* 피그펜 암호 */
+const sym=ch=>{const i=ch.charCodeAt(0)-65;let p,d=0;if(i<18){d=i>8;const k=i%9,r=k/3|0,c=k%3;p=(r?'M-14-14h28':'')+(r<2?'M-14 14h28':'')+(c?'M-14-14v28':'')+(c<2?'M14-14v28':'')}else{d=i>21;p=['M-15-12L0 12 15-12','M-12-15L12 0-12 15','M12-15L-12 0 12 15','M-15 12L0-12 15 12'][(i-18)%4]}
+return`<svg viewBox="-20 -20 40 40" width="44" height="44" style="display:inline-block;margin:0 3px" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"><path d="${p}"/>${d?'<circle r="3.4" fill="currentColor" stroke="none"/>':''}</svg>`};
+const pigKey=()=>{const T=(x,y,c)=>`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="24" fill="#eef4ec" stroke="none">${c}</text>`,dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="#d6f36b" stroke="none"/>`;let o='';
+[0,1].forEach(k=>{const X=20+k*190;o+=`<path d="M${X+50} 20v150M${X+100} 20v150M${X} 70h150M${X} 120h150"/>`;for(let i=0;i<9;i++){const x=X+25+i%3*50,y=45+(i/3|0)*50;o+=T(x-(k?6:0),y,String.fromCharCode(65+k*9+i));if(k)o+=dot(x+15,y)}
+const Y=250;o+=`<path d="M${X+15} ${Y-55}l120 120M${X+135} ${Y-55}l-120 120"/>`;[[75,-38],[34,5],[116,5],[75,46]].forEach((q,i)=>{o+=T(X+q[0]-(k?6:0),Y+q[1],String.fromCharCode(83+k*4+i));if(k)o+=dot(X+q[0]+14,Y+q[1])})});
+return`<svg viewBox="0 0 380 330" width="440" style="background:#2f5a50;border-radius:6px" stroke="#eef4ec" stroke-width="4" fill="none" role="img" aria-label="알파벳이 칸마다 하나씩 적힌 암호 표. 첫째 격자 A부터 I, 점이 있는 둘째 격자 J부터 R, 가위표 S T U V, 점이 있는 가위표 W X Y Z">${o}</svg>`};
+/* 사진 */
+const photoArt=`<rect width="300" height="300" fill="#fff"/><rect x="14" y="14" width="272" height="272" fill="#8f7fb5"/><path d="M14 14h272v60H14z" fill="#6f639a"/><path d="M40 14v40M260 14v26" stroke="#f1d27a" stroke-width="5"/><circle cx="40" cy="60" r="9" fill="#f1d27a"/><circle cx="260" cy="48" r="9" fill="#d6f36b"/><path d="M92 214q-6-84 58-84t58 84z" fill="#2a2b3d"/>${g(150,128,2,cat())}<rect x="14" y="262" width="272" height="24" fill="#8f633f"/>${PHOTO.map((c,i)=>bottle(c,48+i*68,260,1.05)).join('')}<text x="150" y="40" text-anchor="middle" font-size="20" fill="#fff" font-family="Jua,sans-serif">준비실의 그 녀석</text>`;
+
+/* ---------- 진행 ---------- */
+const step=()=>!S.torch?'locker':!S.login?'pc':!S.drawer?'drawer':!S.photo?'photo':!S.prep?'prep':!S.box?'crate':!S.shelf?'shelf':!S.tank?'tank':!S.safe?'safe':!S.cat?'cat':!S.power?'breaker':'exit';
+const HINT={
+locker:['뒤쪽 벽에 있는 분실물 사물함부터 열어 보세요. 사물함에 붙은 쪽지가 단서입니다.','옆의 동물 포스터에서 고양이, 부엉이, 박쥐를 종류별로 세어 보세요. 나방은 세지 않아요.','고양이 4, 부엉이 2, 박쥐 7. 번호는 427입니다.'],
+pc:['노트북 옆 노란 쪽지에 이상한 기호가 있어요. 손전등으로 칠판을 비춰 보세요.','칠판의 표에서 글자를 둘러싼 선 모양이 그 글자의 기호입니다. 점이 있는 칸은 기호에도 점이 있어요.','첫 글자는 N, 둘째는 E, 셋째는 W, 넷째는 T, 다섯째는 O, 여섯째는 N. 암호는 NEWTON입니다.'],
+drawer:['뒤쪽 실험대 서랍을 보세요. 자물쇠와 함께 붙은 활동지가 단서입니다.','반대 방향의 힘은 빼고, 같은 방향의 힘은 더하세요. 합력이 0인 상자는 움직이지 않으니 건너뜁니다.','오른쪽, 아래, 왼쪽, 위 순서로 누르세요.'],
+photo:['소지품의 찢어진 사진을 눌러 보세요.','조각을 누르면 90도씩 돌아갑니다. 하얀 테두리가 바깥쪽으로 가야 해요.','사진 제목이 위로, 약병이 아래로 오도록 모든 조각을 돌리세요. 가운데 조각은 고양이 얼굴입니다.'],
+prep:['노트북의 바탕 화면에서 준비실 메모를 읽어 보세요.',`나몰라 학생의 답안을 채점해야 점수를 알 수 있어요. 시험 날짜는 달력에 있습니다. 채점이 끝나면 검토 버튼을 눌러 보세요.`,`틀린 답은 2번, 3번, 6번이고 점수는 ${SCORE}점입니다. 시험일이 ${EXAM_DAY}일이므로 번호는 ${PREP}입니다.`],
+crate:['약품장 앞의 상자가 길을 막고 있어요. 마찰력을 줄일 방법을 생각해 보세요.','마찰력은 물체가 무거울수록, 바닥이 거칠수록 큽니다. 두 가지를 모두 줄여 보세요.','책과 아령을 모두 내리고 매끈한 장판을 깐 뒤 미세요.'],
+shelf:['약병을 꺼내는 순서가 있는 것 같아요. 복원한 사진을 다시 보세요.','사진 아래쪽에 약병 네 개가 나란히 있습니다. 왼쪽부터 보세요.','파랑, 노랑, 빨강, 초록 순서로 누르세요.'],
+tank:['약품장에서 얻은 부표를 긴 통에 써 보세요.','캡슐이 떠오르려면 부력이 무게 5 N보다 커야 합니다. 물에 잠긴 부피가 클수록 부력이 커져요.','캡슐 200, 부표 250과 100을 합치면 550 cm³이므로 부력은 5.5 N입니다. 가장 큰 부표와 다른 하나를 함께 다세요.'],
+safe:['철제 상자의 표시와 주머니의 표시가 같아요. 용수철에 주머니를 걸어 보세요.','노트북의 실험 보고서에 이 용수철의 기록이 있어요. 눈금에서 처음 위치 5 cm를 빼야 늘어난 길이가 됩니다.','1 N에 2 cm씩 늘어납니다. 별은 8 cm로 4 N, 달은 14 cm로 7 N, 산은 6 cm로 3 N. 번호는 473입니다.'],
+cat:['차단기함 앞에 누군가 있어요. 무엇을 좋아할까요?','철제 상자에서 찾은 물건을 쓰면 됩니다.','빛나는 두 눈을 눌러 간식을 주세요.'],
+breaker:['차단기함 안쪽의 규칙을 읽고 순서를 추리해 보세요.','전자문, 콘센트, 냉장고, 조명은 모두 첫 번째가 될 수 없어요.','환풍기, 냉장고, 전자문, 콘센트, 조명 순서입니다.'],
+exit:['소문을 떠올려 보세요. 숫자는 어두울 때 빛납니다. 야광은 빛을 받은 뒤 어두워야 보여요.','과학실 앞쪽 벽의 전등 스위치를 끄고 앞뒤 벽을 모두 살펴보세요. 문에 그림 순서가 있습니다.','별 2, 달 8, 로켓 6, 행성 5. 복도 문 번호는 2865입니다.']};
+const ITEMS=[
+['손전등',()=>S.torch,'작지만 꽤 밝다. 지워진 자국도 비스듬히 비추면 보일 것 같다.'],
+['찢어진 사진',()=>S.drawer&&!S.photo,()=>photo()],
+['복원한 사진',()=>S.photo,()=>open('복원한 사진',`<svg viewBox="0 0 300 300" width="360" role="img" aria-label="고양이 앞에 약병이 왼쪽부터 ${PHOTO.map(c=>COL[c][1]).join(', ')} 순서로 놓인 사진">${photoArt}</svg><p>약병은 왼쪽부터 ${PHOTO.map(c=>COL[c][1]).join(', ')}.</p>`)],
+['부표 세 개',()=>S.shelf&&!S.tank,'가볍고 부피가 서로 다른 부표. 100 cm³, 150 cm³, 250 cm³라고 적혀 있다.'],
+['차단기함 열쇠',()=>S.tank&&!S.power,'캡슐 안에 들어 있던 열쇠. “차단기함”이라는 꼬리표가 달려 있다.'],
+['고양이 간식',()=>S.safe&&!S.cat,'참치 맛. 뒷면에 “뉴턴 것. 손대지 마시오.”라고 적혀 있다.']];
+const fmt=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const say=t=>$('msg').textContent=t;
+function draw(){
+ const f=document.activeElement?.dataset?.h,play=S.on&&!S.done;
+ if(film>=0){$('scene').innerHTML=`<svg class="fade" viewBox="0 0 800 600" role="img" aria-label="오프닝 장면 ${film+1}">${defs}${FILM[film][2]()}</svg>`;$('cover').innerHTML='';$('msg').hidden=$('next').hidden=$('skip').hidden=false;$('next').textContent=film===FILM.length-1?'시작 ›':'다음 ›';$('prev').hidden=$('hint').hidden=$('reset').hidden=true;$('bag').innerHTML='<p>아직 아무것도 없습니다.</p>';$('time').textContent=fmt(0);return}
+ $('skip').hidden=true;$('reset').hidden=false;
+ $('scene').innerHTML=`<svg viewBox="0 0 800 600" ${play?'role="group" aria-label="과학실"':'role="img" aria-label="밤의 학교. 창문 하나만 빛난다"'}>${defs}${play?[wallA,wallB,wallC][S.wall]():cover(S.done)}</svg>`;
+ $('prev').hidden=!play||S.wall===0;$('next').hidden=!play||S.wall!==0;$('prev').textContent=S.wall===2?'‹ 과학실로':'‹ 앞쪽 벽';$('next').textContent='뒤쪽 벽 ›';
+ $('msg').hidden=$('hint').hidden=!play;
+ $('cover').innerHTML=play?'':S.done?`${scary?'<h2 class="one">탈출했다. 그런데…</h2><p><span>분명 불을 끄고 나왔는데,</span><span>과학실 창문이 환하다.</span><span>사라진 해골은 어디로 갔을까?</span></p>':'<h2 class="one">소문의 정체를 밝혔다</h2><p><span>빛나는 숫자는 야광 스티커,</span><span>발소리는 고양이 뉴턴이었다.</span></p>'}<p>탈출 시간 ${fmt(S.t)}, 힌트 ${S.hints}번</p><button class="go" id="sum">오늘 쓴 힘</button><button id="again">다시 하기</button>`:`<h2>눈을 떠 보니<br>밤 아홉 시</h2><p><span>과학 시간에 깜빡 잠들었을 뿐인데,</span><span>나 혼자 과학실에 남았다.</span></p><button class="go" id="start">시작하기</button><button id="calm" aria-pressed="${!!scary}">무서운 연출: ${scary?'켜짐':'꺼짐'}</button>`;
+ $('bag').innerHTML=ITEMS.map((x,i)=>x[1]()?`<button data-i="${i}">${x[0]}</button>`:'').join('')||'<p>아직 아무것도 없습니다.</p>';
+ $('time').textContent=fmt(S.t);
+ if(f)document.querySelector(`#scene [data-h="${f}"]`)?.focus({preventScroll:true});save();if(S.done)wink()}
+/* 탈출 뒤 과학실 창문에서 손을 흔드는 모형 */
+function wink(){clearTimeout(et);if(!S.done||!scary)return;et=setTimeout(function go(){if(!S.done)return;if(dlg.open){et=setTimeout(go,800);return}document.querySelector('#scene .peek')?.classList.add('up')},2500)}
+function begin(){clearTimeout(ft);film=-1;S=fresh();S.on=1;$('memo').value='';draw();say('일단 나갈 방법을 찾자. 켜져 있는 것은 선생님의 노트북뿐이다. 물건을 눌러 살펴보고, 버튼으로 뒤쪽 벽도 둘러보자.')}
+
+/* ---------- 확대 창 ---------- */
+function open(title,body,after){dlg.innerHTML=`<h2 id="dt">${title}</h2>${body}<div class="end"><button data-x>닫기</button></div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;after?.()}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close()});
+const got=(title,text)=>{draw();say(text);open(title,`<p>${text}</p>`)};
+function lock(title,text,code,win){const v=[...code].map(()=>0);
+ open(title,`${text}<div class="dial">${v.map((_,i)=>`<div><button data-d="${i}" data-n="1" aria-label="${i+1}번째 숫자 올리기">▲</button><output>0</output><button data-d="${i}" data-n="9" aria-label="${i+1}번째 숫자 내리기">▼</button></div>`).join('')}</div><p class="say" role="status"></p><button class="go" id="try">열어 보기</button>`,()=>{const o=DA('output');
+ DA('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;v[i]=(v[i]+ +b.dataset.n)%10;o[i].textContent=v[i];D('.say').textContent=''});
+ D('#try').onclick=()=>v.join('')===code?win():D('.say').textContent='열리지 않는다. 번호가 틀린 것 같다.'})}
+function photo(){open('찢어진 사진',`<p>아홉 조각을 제자리에 놓았지만 방향이 뒤죽박죽이다. 조각을 눌러 돌리자.</p><div class="tiles">${S.rot.map((r,i)=>`<button data-t="${i}" aria-label="${i+1}번 조각 돌리기"><svg viewBox="${i%3*100} ${(i/3|0)*100} 100 100" style="transform:rotate(${r*90}deg)">${photoArt}</svg></button>`).join('')}</div><p class="say" role="status"></p>`,()=>DA('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;S.rot[i]++;b.firstChild.style.transform=`rotate(${S.rot[i]*90}deg)`;
+ if(S.rot.every(r=>r%4===0)){S.photo=1;D('.tiles').className='tiles ok';D('.say').textContent='사진이 맞춰졌다. 고양이 앞에 약병 네 개가 놓여 있다.';draw();say('사진을 복원했다. 소지품에서 다시 볼 수 있다.')}else save()}))}
+
+/* 노트북 */
+const FI={d:'<path d="M4 10h16l5 6h27v28H4z" fill="#f1d27a"/><path d="M4 20h48v24H4z" fill="#e0b53c"/>',t:'<path d="M12 4h24l10 10v34H12z" fill="#fff"/><path d="M18 20h22M18 28h22M18 36h14" stroke="#7a819c" stroke-width="3"/>',v:'<rect x="6" y="8" width="44" height="36" rx="4" fill="#23243b"/><path d="M22 16l16 10-16 10z" fill="#ff8fb0"/>',b:'<path d="M14 16h28l-3 32H17zM11 10h34v5H11zM23 5h10v5H23z" fill="#d5e3ea"/>'};
+const PC={
+home:['바탕 화면',null,[['채점','d','grade'],['실험 보고서','d','lab'],['시험','d','test'],['개인 폴더','d','my'],['준비실 메모','t','memo'],['휴지통','b','bin']]],
+grade:['채점','home',[['과학 시험_나몰라','t','exam'],['과학 시험_나머지 반','t','rest']]],
+lab:['실험 보고서','home',[['3모둠_용수철 실험','t','spr'],['5모둠_부력 실험','t','buo'],['7모둠_보고서_최종_진짜최종','t','fin']]],
+my:['개인 폴더','home',[['화사 직캠_Good Goodbye','v','cam'],['L을 가져가_춤영상','v','dance'],['다이어트 계획_1일차','t','diet'],['뉴턴 사료값','t','feed']]],
+test:['시험','home',[['1학년 2학기 중간고사 시험지','t','mid'],['1학년 2학기 기말고사 시험지','t','final']]],
+bin:['휴지통','home',[['다이어트 계획_2일차','t','diet2']]]};
+const LOCKED='<div id="sec"><label for="bd"><strong>암호를 입력하시오.</strong></label><p>암호 힌트: 선생님 생일 (네 자리)</p><input type="text" id="bd" inputmode="numeric" maxlength="4" autocomplete="off" style="background:#e4e2f0"><p class="say" role="status"></p><button class="go" id="bdgo">확인</button></div>';
+const TXT={
+memo:['준비실 메모','home',()=>`<p><strong>준비실 문 번호</strong><br>과학 시험을 본 날짜 두 자리 + 나몰라의 시험 점수 두 자리.<br>아직 채점을 못 했으니 나도 모른다. 내일의 내가 하겠지.</p><p><strong>약품장 앞 상자</strong><br>그냥 밀다가 허리를 삐끗했다. 다음에는 짐부터 내리고 바닥도 살필 것.</p><p><strong>철제 상자 번호</strong><br>주머니 세 개의 무게(N). 순서는 상자에 표시해 둠.</p>`],
+rest:['과학 시험_나머지 반','grade',()=>'<p>“채점 완료.” 나몰라 한 명만 남아 있다.</p>'],
+spr:['3모둠_용수철 실험','lab',()=>'<p>준비실의 용수철에 추를 걸고 늘어난 길이를 쟀다.</p><table><tr><th>추의 무게(N)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>늘어난 길이(cm)</th><td>0</td><td>2</td><td>4</td><td>6</td></tr></table><p>알게 된 점: 늘어난 길이가 2배, 3배가 되면 탄성력도 2배, 3배가 된다.</p><p>주의: 아무것도 걸지 않아도 용수철 끝이 자의 5 cm에 있었다. 이걸 빼지 않아서 처음에 다 틀렸다.</p>'],
+buo:['5모둠_부력 실험','lab',()=>'<p>물체를 물에 넣고 부력을 쟀다.</p><table><tr><th>잠긴 부피(cm³)</th><td>100</td><td>200</td><td>300</td></tr><tr><th>부력(N)</th><td>1</td><td>2</td><td>3</td></tr></table><p>알게 된 점: 물에 잠긴 부피가 클수록 부력이 크다.</p>'],
+fin:['7모둠_보고서_최종_진짜최종','lab',()=>'<p>“선생님 죄송합니다. 내일 진짜로 내겠습니다.”</p>'],
+cam:['화사 직캠_Good Goodbye','my',()=>'<p><strong>파일을 열 수 없습니다.</strong></p><p>선생님 전용 파일입니다. 권한이 없는 사용자가 접근하여 기록을 남겼습니다.</p><p>꽝. 탈출과는 아무 상관이 없습니다.</p>'],
+dance:['L을 가져가_춤영상','my',()=>'<p><strong>파일을 열 수 없습니다.</strong></p><p>선생님 전용 파일입니다. 춤 연습은 집에서 합시다.</p><p>또 꽝. 이것도 탈출과는 아무 상관이 없습니다.</p>'],
+mid:['1학년 2학기 중간고사 시험지','test',()=>LOCKED],final:['1학년 2학기 기말고사 시험지','test',()=>LOCKED],
+diet:['다이어트 계획_1일차','my',()=>'<p>“내일부터.”</p>'],diet2:['다이어트 계획_2일차','bin',()=>'<p>빈 파일이다.</p>'],
+feed:['뉴턴 사료값','my',()=>'<p>“이번 달도 적자. 그래도 귀여우니까 괜찮다.”</p>']};
+/* 채점 중 열리는 과학실 CCTV 창: 끊길 때마다 모형이 다가온다 */
+const CCTV=`<svg viewBox="232 82 396 306" role="img" aria-label="과학실 CCTV. 채점하는 내 뒷모습 쪽으로 인체 모형이 다가온다"><rect x="232" y="82" width="396" height="306" rx="8" fill="#15172f"/><text x="246" y="106" font-size="16" fill="#f4f3ea">과학실 CCTV</text>
+<svg x="240" y="118" width="380" height="262" viewBox="0 0 380 262"><rect width="380" height="262" fill="#27332f"/><path d="M0 128h380v134H0z" fill="#1c2522"/><path d="M0 128h380" stroke="#40514b" stroke-width="3"/><rect x="112" y="24" width="168" height="66" fill="#1a2723" stroke="#4a5c55" stroke-width="5"/><rect x="20" y="36" width="50" height="94" fill="#34433e"/><rect x="314" y="36" width="50" height="94" fill="#34433e"/><path d="M176 126h138l14 44H162z" fill="#3c4a45"/><path d="M162 170h166v34H162z" fill="#2c3833"/><path d="M226 98h50l4 34h-58z" fill="#b9d9cc"/>
+<path d="M206 224q-2-62 44-64 46 2 44 64z" fill="#101715"/><path d="M225 138q-2-32 25-32t25 32q0 30-25 30t-25-30z" fill="#161f1c"/><path d="M229 128q4-19 21-19t21 19" fill="none" stroke="#8fb0a3" stroke-width="2"/><path d="M214 224h72v10h-72zM222 234v24M278 234v24" stroke="#0c1210" stroke-width="7" fill="#0c1210"/><rect x="34" y="234" width="60" height="11" fill="#0e1412"/>
+<g class="b"><path d="M0 42v130" stroke="#b7c7be" stroke-width="10" stroke-dasharray="9 3"/><path d="M-30 56h60M-26 74q26 12 52 0M-24 92q24 12 48 0M-20 110q20 10 40 0" fill="none" stroke="#b7c7be" stroke-width="7" stroke-linecap="round"/><path d="M-30 56l-8 60 6 54M-18 172q18 22 36 0M-12 182l-4 62M12 182l4 62" fill="none" stroke="#b7c7be" stroke-width="8" stroke-linecap="round"/><path class="ar" fill="none" stroke="#b7c7be" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="hd"><path d="M-22-12q22-24 44 0 4 24-12 30v10h-20v-10q-16-6-12-30z" fill="#b7c7be"/><g class="face"><circle cx="-9" cy="0" r="6" fill="#0a0f0d"/><circle cx="9" cy="0" r="6" fill="#0a0f0d"/><circle cx="-9" cy="0" r="2" fill="#f2fff6"/><circle cx="9" cy="0" r="2" fill="#f2fff6"/><path d="M0 7l-3 6h6zM-8 19h16M-4 17v5M0 17v5M4 17v5" stroke="#0a0f0d" stroke-width="1.4"/></g><path d="M-20-18L2-42 26-18z" fill="#6f7f77"/></g></g>
+<path d="M0 40h380M0 88h380M0 136h380M0 184h380M0 232h380" stroke="#0a0f0d" stroke-width="2" opacity=".35"/><g class="cut" style="display:none"><rect width="380" height="262" fill="#0c1110"/><text x="190" y="136" text-anchor="middle" font-size="16" fill="#8fa39a">신호 끊김</text></g><text x="12" y="22" font-size="13" fill="#dfeae4">CAM 02</text><text class="clk" x="368" y="22" text-anchor="end" font-size="13" fill="#dfeae4"></text></svg></svg>`;
+function cctv(){if(!dlg.open||!D('#chk')){S.refl=0;return}
+const b=dlg.getBoundingClientRect(),o=document.createElement('div');o.id='cctv';o.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`;o.innerHTML=CCTV;dlg.append(o);
+const q=c=>o.querySelector(c),arm='M30 56l8 60-6 54',P=[[64,85,.62,0,0,arm,'21:14:03'],[128,82,.62,-6,0,arm,'21:14:06'],[184,78,.64,14,0,'M30 56l26 30 26-6','21:14:09'],[190,112,3.5,-9,1,arm,'21:14:10']];
+const pose=k=>{const[x,y,z,a,f,r,t]=P[k];q('.b').setAttribute('transform',`translate(${x} ${y}) scale(${z})`);q('.hd').setAttribute('transform',`rotate(${a} 0 28)`);q('.face').style.display=f?'':'none';q('.ar').setAttribute('d',r);q('.clk').textContent=t},cut=v=>q('.cut').style.display=v?'':'none';
+pose(0);[[2500,380],[4500,380],[6700,700]].forEach(([t,d],i)=>{setTimeout(()=>cut(1),t);setTimeout(()=>{pose(i+1);cut(0)},t+d)});
+setTimeout(()=>cut(1),8600);setTimeout(()=>{o.innerHTML='<p>CCTV 연결이 끊어졌습니다</p>';o.style.pointerEvents='none'},9100);setTimeout(()=>o.remove(),11300)}
+function pc(k){let title,up,body;
+ if(PC[k]){[title,up]=PC[k];body=`<div class="files">${PC[k][2].map(f=>`<button data-go="${f[2]}"><svg viewBox="0 0 56 52" width="56" height="52" aria-hidden="true">${FI[f[1]]}</svg>${f[0]}</button>`).join('')}</div>`}
+ else if(k==='exam'){title='과학 시험_나몰라';up='grade';body=`<div class="win"><p>2학기 과학 시험 답안지. 맞으면 O, 틀리면 X로 채점한다.</p>${EXAM.map((q,i)=>`<div class="q"><div><p>${i+1}. ${q[1]} (${q[0]}점)</p><p><i>${q[2]}</i></p></div><div>${[1,0].map(v=>`<button data-g="${i}" data-v="${v}" aria-pressed="${S.gr[i]===v}" aria-label="${i+1}번 ${v?'맞음':'틀림'}">${v?'O':'X'}</button>`).join('')}</div></div>`).join('')}<p><strong id="tot"></strong></p><button id="chk">채점 검토</button><p class="say" role="status"></p></div>`}
+ else{let fn;[title,up,fn]=TXT[k];body=`<div class="win">${fn()}</div>`}
+ open('선생님의 노트북',`<div class="pc"><nav>${up?`<button data-go="${up}">‹ 뒤로</button>`:''}<b>${title}</b></nav>${body}</div>`,()=>{
+ DA('[data-go]').forEach(b=>b.onclick=()=>pc(b.dataset.go));
+ if(D('#bd')){const t=()=>{if(D('#bd').value.trim()===BIRTHDAY)D('#sec').innerHTML='<p role="status" style="font-size:24px;line-height:1.5;text-align:center;color:#a02c4e"><strong>유출되었으니 재시험^^<br>1월 1일에 학교 나오도록</strong></p>';else D('.say').textContent='암호가 틀렸습니다.'};D('#bdgo').onclick=t;D('#bd').onkeydown=e=>{if(e.key==='Enter')t()}}
+ if(k!=='exam')return;
+ const tot=()=>{D('#tot').textContent=S.gr.includes(-1)?`채점하지 않은 문제 ${S.gr.filter(x=>x<0).length}개`:`점수 합계 ${EXAM.reduce((a,q,i)=>a+q[0]*S.gr[i],0)}점`};tot();
+ DA('[data-g]').forEach(b=>b.onclick=()=>{const i=+b.dataset.g;S.gr[i]=+b.dataset.v;DA(`[data-g="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));D('.say').textContent='';tot();if(scary&&!S.refl&&S.gr.filter(x=>x>=0).length>=4){S.refl=1;setTimeout(cctv,500)}save()});
+ D('#chk').onclick=()=>{const n=EXAM.filter((q,i)=>S.gr[i]>=0&&S.gr[i]!==q[3]).length;D('.say').textContent=S.gr.includes(-1)?'모든 문제를 채점한 뒤 검토할 수 있습니다.':n?`정답표와 다르게 채점한 문제가 ${n}개 있습니다.`:'채점이 모두 정확합니다.'}})}
+
+const ACT={
+calendar(){open('달력',`<div class="cal">${['일','월','화','수','목','금','토'].map(d=>`<b>${d}</b>`).join('')}<span></span><span></span>${Array.from({length:30},(_,i)=>`<span>${i+1}${i+1==EXAM_DAY?'<small>과학 시험</small>':i===3?'<small>급식 돈가스</small>':i===22?'<small>고양이 병원</small>':i+1===+BIRTHDAY.slice(2)?'<small>내 생일</small>':''}</span>`).join('')}</div>`)},
+switch(){if(!S.power)return say('딸깍. 아무 일도 일어나지 않는다. 전기가 끊긴 것 같다.');S.light^=1;draw();say(S.light?'전등을 켰다. 벽이 환하다.':'전등을 껐다. 벽에 무언가 빛나기 시작한다!')},
+board(){if(S.power&&!S.light)return say('빛을 머금은 야광 스티커가 칠판 위에서 빛난다. 달 옆에 8, 행성 옆에 5.');if(!S.torch)return say('무언가 썼다가 지운 자국이 있다. 너무 어두워서 읽을 수 없다.');S.board=1;open('칠판의 지워진 자국','<p>손전등을 비스듬히 비추자 지워진 글자가 떠올랐다. “칸의 모양이 곧 글자”라고 적혀 있다.</p>'+pigKey())},
+pc(){if(S.login)return pc('home');open('선생님의 노트북',`<p>배터리로 켜져 있다. 화면 옆에 노란 쪽지가 붙어 있다.</p><p style="background:#f1e06a;padding:12px;text-align:center;border-radius:4px" role="img" aria-label="암호 기호 여섯 개">${[...PASS].map(sym).join('')}</p><p>암호 힌트: 준비실에 사는 그 녀석의 이름(영어)</p><label for="pw">암호</label><input type="text" id="pw" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12"><p class="say" role="status"></p><button class="go" id="try">로그인</button>`,()=>{
+ const t=()=>{if(D('#pw').value.trim().toUpperCase()===PASS){S.login=1;draw();say('노트북에 로그인했다. 준비실에 “뉴턴”이라는 녀석이 산다고?');pc('home')}else D('.say').textContent='암호가 틀렸습니다.'};D('#try').onclick=t;D('#pw').onkeydown=e=>{if(e.key==='Enter')t()}})},
+prepdoor(){if(S.prep){S.wall=2;draw();return say(S.cat?'준비실이다.':'준비실이다. 어둠 속에서 무언가 이쪽을 보고 있다.')}lock('준비실 문','<p>네 자리 번호 자물쇠가 달려 있다. 안에서 사각사각 소리가 난다.</p>',PREP,()=>{S.prep=1;S.wall=2;got('준비실이 열렸다','문이 열렸다. 어둠 속에서 빛나는 두 눈이 이쪽을 보고 있다.')})},
+exit(){if(!S.power)return say('전자 자물쇠가 꺼져 있다. 번호판에 전기가 들어와야 열 수 있다.');lock('복도로 나가는 문',`<p>번호판에 불이 들어왔다. 숫자 칸 위에 그림이 하나씩 붙어 있다.</p><div class="dial" style="margin-bottom:0;color:#3d4273" role="img" aria-label="${DOOR.map(n=>SN[n]).join(', ')}">${DOOR.map(n=>`<div style="justify-items:center">${shape(n)}</div>`).join('')}</div>`,DOOR.map(n=>GLOW[n]).join(''),()=>{S.done=1;dlg.close();draw();$('sum').focus()})},
+window(){say('달이 밝다. 운동장에는 아무도 없다. 3층이라 창문으로 나갈 수는 없다.')},
+bone(){say(scary&&S.refl?'받침대만 남아 있다. …인체 모형은 어디로 갔지?':scary&&S.pose>1?'산타 모자를 쓴 인체 모형이다. …아까도 이런 자세였나?':'인체 모형이 산타 모자를 쓰고 있다.')},
+poster(){const P=[[cat('#c9874f'),60,70],[bat,130,50],[owl,205,80],[bat,285,48],[moth,350,82],[cat('#d9d9e6'),425,66],[bat,85,150],[moth,160,140],[cat('#7a6a8f'),240,165],[bat,320,150],[owl,395,160],[bat,460,135],[moth,60,225],[bat,140,232],[cat('#e6c79a'),345,235],[bat,430,235],[moth,240,240]];
+ open('밤에 깨어 있는 동물',`<svg class="eyesvg ${scary&&!S.eyes?'look':''}" viewBox="0 0 500 280" width="570" style="background:#a9b4e6;border-radius:6px" role="img" aria-label="고양이 4마리, 부엉이 2마리, 박쥐 7마리, 나방 4마리">${P.map(p=>g(p[1],p[2],1.05,p[0])).join('')}</svg><p>고양이, 부엉이, 박쥐, 나방이 섞여 있다.</p>`,()=>{const v=D('.eyesvg');if(!scary||S.eyes)return;S.eyes=1;save();setTimeout(()=>v.classList.remove('look'),200)})},
+locker(){S.torch?say('분실물 사물함은 이제 비어 있다.'):lock('분실물 사물함','<p>쪽지가 붙어 있다. “번호를 잊은 사람은 옆의 포스터를 볼 것. <strong>고양이, 부엉이, 박쥐</strong> 순서로 몇 마리?”</p>',LOCKER,()=>{S.torch=1;got('사물함이 열렸다','누군가 잃어버린 손전등을 찾았다. 이제 조금 보인다.')})},
+drawer(){if(S.drawer)return say('서랍은 비어 있다.');
+ const B=[[['r',6],['l',4]],[['u',3],['d',7]],[['r',4],['l',4]],[['l',5],['r',2]],[['u',5],['u',3],['d',5]]],V={r:[1,0],l:[-1,0],u:[0,-1],d:[0,1]};
+ const pic=B.map((f,i)=>{const seen={};return`<g transform="translate(${[100,290,480,190,400][i]} ${i<3?72:222})"><rect x="-17" y="-17" width="34" height="34" fill="#c08d5a" stroke="#23243b" stroke-width="2"/><text y="6" text-anchor="middle" font-size="16" fill="#23243b">${i+1}</text>${f.map(([d,n])=>{const[a,b]=V[d],two=f.filter(x=>x[0]===d).length>1,k=seen[d]=(seen[d]||0)+1,o=two?(k===1?-10:10):0,L=n*6+4,x=a*17+(b?o:0),y=b*17+(a?o:0),X=x+a*L,Y=y+b*L;return`<path d="M${x} ${y}L${X} ${Y}M${X-a*7-b*5} ${Y-b*7-a*5}L${X} ${Y}L${X-a*7+b*5} ${Y-b*7+a*5}" fill="none" stroke="#c02a4b" stroke-width="3"/><text x="${b?X+(two&&k===1?-16:16):X-a*L/2}" y="${b?Y-b*6+5:-9}" text-anchor="middle" font-size="14" fill="#23243b">${n}N</text>`}).join('')}</g>`}).join('');
+ let p='';open('실험대 서랍',`<p>방향 자물쇠가 달려 있고, 채점하다 만 학생 활동지가 끼워져 있다.</p><svg viewBox="0 0 584 300" width="580" style="background:#fff" role="img" aria-label="상자 다섯 개에 작용하는 힘. 1번 오른쪽 6뉴턴 왼쪽 4뉴턴. 2번 위 3뉴턴 아래 7뉴턴. 3번 오른쪽 4뉴턴 왼쪽 4뉴턴. 4번 왼쪽 5뉴턴 오른쪽 2뉴턴. 5번 위 5뉴턴과 3뉴턴 아래 5뉴턴">${pic}</svg><p>“멈춰 있던 상자 1~5는 어느 쪽으로 움직이기 시작할까?” 그 옆에 선생님의 글씨. “서랍도 이 순서로 열림. 움직이지 않는 상자는 건너뛸 것.”</p><div class="pad"><span></span><button data-k="↑" aria-label="위">↑</button><span></span><button data-k="←" aria-label="왼쪽">←</button><button data-k="↓" aria-label="아래">↓</button><button data-k="→" aria-label="오른쪽">→</button></div><p class="say" role="status" style="text-align:center;font-size:22px"></p>`,()=>DA('[data-k]').forEach(b=>b.onclick=()=>{p+=b.dataset.k;D('.say').textContent=p;if(p.length<4)return;if(p===DIRS){S.drawer=1;got('서랍이 열렸다','서랍 안에서 찢어진 사진을 찾았다. 소지품에서 맞춰 보자.')}else{D('.say').textContent=p+' 열리지 않는다.';p=''}}))},
+crate(){const W=[40,40],F=[['고무 매트',.9,'#3b3f55'],['나무 바닥',.6,'#a07f6b'],['매끈한 장판',.3,'#9ed0dd']];
+ const show=m=>{const w=40+W[0]*S.load[0]+W[1]*S.load[1],f=Math.round(w*F[S.floor][1]);open('무거운 나무 상자',`<p>상자가 약품장을 막고 있다. 내가 밀 수 있는 힘은 최대 20 N.</p><svg viewBox="0 0 480 200" width="520" style="background:#e4e2f0;border-radius:6px" role="img" aria-label="상자 위 짐과 바닥 상태"><rect y="166" width="480" height="34" fill="${F[S.floor][2]}"/>${S.floor===0?`<path d="M0 166h480" stroke="#15172f" stroke-width="7" stroke-dasharray="6 5"/>`:''}${crate(165,70,S.load)}<path d="M70 120h84M140 108l16 12-16 12" fill="none" stroke="#c02a4b" stroke-width="7"/><text x="108" y="102" text-anchor="middle" font-size="17" fill="#23243b">20 N</text><text x="396" y="120" text-anchor="middle" font-size="17" fill="#23243b">무게 ${w} N</text></svg>
+ <h3>상자 위의 짐</h3><div class="row">${['책 묶음 40 N','아령 40 N'].map((n,i)=>`<button data-l="${i}" aria-pressed="${!!S.load[i]}">${n} ${S.load[i]?'올려 둠':'내려놓음'}</button>`).join('')}</div><h3>상자 밑에 까는 것</h3><div class="row">${F.map((x,i)=>`<button data-f="${i}" aria-pressed="${S.floor===i}">${x[0]}</button>`).join('')}</div><button class="go" id="try">밀어 보기</button><p class="say" role="status">${m||''}</p>`,()=>{
+ DA('[data-l]').forEach(b=>b.onclick=()=>{S.load[b.dataset.l]^=1;draw();show()});DA('[data-f]').forEach(b=>b.onclick=()=>{S.floor=+b.dataset.f;draw();show()});
+ D('#try').onclick=()=>{if(f<20){S.box=1;got('상자가 밀렸다','미는 힘이 마찰력보다 커지자 상자가 스르륵 움직였다. 이제 약품장을 살펴볼 수 있다.')}else{D('.say').textContent=`꿈쩍도 하지 않는다. 이 상태로 움직이려면 ${f} N보다 큰 힘이 필요할 것 같다.`;D('.say').scrollIntoView({block:'nearest'})}}})};show()},
+shelf(){if(!S.box)return say('무거운 나무 상자가 앞을 막아서 약품장 문을 열 수 없다.');if(S.shelf)return say('아래 칸은 비어 있다.');let p=[];
+ open('약품장',`<p>아래 칸이 잠겨 있고 이렇게 적혀 있다. “<strong>뉴턴의 사진</strong>처럼 네 병을 왼쪽부터 차례로 누를 것.”</p><div class="bot">${['r','w','g','b','p','y'].map(c=>`<button data-c="${c}" aria-pressed="false" aria-label="${COL[c][1]} 약병"><svg viewBox="-22 -50 44 56" width="80">${bottle(c)}</svg></button>`).join('')}</div><p class="say" role="status"></p>${S.photo?'':'<p>사진이라니, 어디 있을까?</p>'}`,()=>{const q=DA('[data-c]'),m=D('.say');q.forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(p.includes(c))return;p.push(c);b.setAttribute('aria-pressed',true);m.textContent=p.map(x=>COL[x][1]).join(' → ');if(p.length<4)return;if(p.join()===PHOTO.join()){S.shelf=1;got('아래 칸이 열렸다','부피가 서로 다른 부표 세 개를 찾았다.')}else{p=[];q.forEach(x=>x.setAttribute('aria-pressed',false));m.textContent='달그락. 순서가 다른 것 같다.'}})})},
+tank(){if(S.tank)return say('물만 남은 긴 통이다.');const Fl=[100,150,250],on=[0,0,0];
+ const art=(y,n)=>`<rect x="70" y="10" width="140" height="230" fill="#d5e9f2"/><rect x="70" y="40" width="140" height="200" fill="#6fb6d3"/><g style="transform:translateY(${y}px);transition:transform 1s"><rect x="112" y="206" width="56" height="28" rx="14" fill="#e0b53c" stroke="#23243b" stroke-width="2"/>${n.map((v,i)=>`<circle cx="${n.length>1?116+i*50:140}" cy="${205-Math.cbrt(v)*3.3}" r="${Math.cbrt(v)*3.3}" fill="#ef7f91" stroke="#23243b" stroke-width="2"/>`).join('')}</g><path d="M70 10v230h140V10" fill="none" stroke="#23243b" stroke-width="5"/>`;
+ open('물이 든 긴 통',`<p>바닥에 노란 캡슐이 가라앉아 있다. 통이 좁고 깊어서 손이 닿지 않고, 집게로 잡으면 미끄러진다. 캡슐에 고리 두 개가 있다.</p><svg id="tk" viewBox="0 0 280 250" width="280" role="img" aria-label="물통 바닥의 캡슐">${art(0,[])}</svg><p>통 옆면의 표시: 캡슐의 무게 5 N, 부피 200 cm³. 물에 100 cm³ 잠길 때마다 부력 1 N.</p>${S.shelf?`<h3>고리에 걸 부표 (두 개까지)</h3><div class="row">${Fl.map((v,i)=>`<button data-f="${i}" aria-pressed="false">${v} cm³</button>`).join('')}</div><p>부표는 아주 가벼워서 무게를 무시해도 된다.</p><button class="go" id="try">부표를 걸고 놓기</button>`:'<p>캡슐에 걸 만한 물건이 있으면 좋겠다.</p>'}<p class="say" role="status"></p>`,()=>{if(!S.shelf)return;let busy=0;
+ DA('[data-f]').forEach(b=>b.onclick=()=>{if(busy)return;const i=+b.dataset.f;if(!on[i]&&on[0]+on[1]+on[2]>1)return D('.say').textContent='고리가 두 개뿐이다.';on[i]^=1;b.setAttribute('aria-pressed',!!on[i]);D('.say').textContent='';D('#tk').innerHTML=art(0,Fl.filter((_,k)=>on[k]))});
+ D('#try').onclick=()=>{if(busy)return;const v=200+Fl.reduce((a,x,i)=>a+x*on[i],0);if(v>500){busy=1;D('#tk g').style.transform='translateY(-160px)';D('.say').textContent=`부력 ${v/100} N이 무게 5 N보다 크다. 떠오른다!`;S.tank=1;save();setTimeout(()=>{draw();say('캡슐에서 차단기함 열쇠를 찾았다.');if(dlg.open&&D('#tk'))got('캡슐을 건졌다','캡슐 안에서 차단기함 열쇠를 찾았다.')},1700)}else D('.say').textContent=`부력 ${v/100} N은 무게 5 N보다 작다. 캡슐이 떠오르지 않는다.`}})},
+spring(){let c=-1;const show=()=>{const ext=c<0?0:BAGS[c][1]*2,y=30+(5+ext)*15,n=9,st=(y-14)/n;let p='M110 14';for(let i=0;i<n;i++)p+=`L${i%2?92:128} ${14+st*(i+.5)}`;p+=`L110 ${y}`;
+ open('용수철과 주머니',`<p>주머니를 하나씩 걸어 볼 수 있다. 용수철 끝이 가리키는 눈금을 읽자.</p><svg viewBox="0 0 320 420" width="300" style="background:#e4e2f0;border-radius:6px" role="img" aria-label="용수철 끝이 자의 ${5+ext} cm를 가리킨다"><path d="M60 14h110" stroke="#343964" stroke-width="10"/><path d="${p}" fill="none" stroke="#565a6d" stroke-width="4"/><rect x="190" y="22" width="70" height="${22*15+10}" fill="#f1d27a"/>${Array.from({length:22},(_,i)=>`<path d="M190 ${30+i*15}h${i%5?14:26}" stroke="#23243b" stroke-width="2"/>${i%5?'':`<text x="224" y="${36+i*15}" font-size="17" fill="#23243b">${i}</text>`}`).join('')}<path d="M110 ${y}h80" stroke="#c02a4b" stroke-width="3"/>${c<0?'':`<path d="M110 ${y}v10M92 ${y+44}q-10-28 18-34 28 6 18 34z" fill="${BAGS[c][2]}" stroke="#23243b" stroke-width="2"/><text x="110" y="${y+38}" text-anchor="middle" font-size="20" fill="#fff">${BAGS[c][3]}</text>`}<text x="224" y="386" text-anchor="middle" font-size="16" fill="#23243b">cm</text></svg><div class="row">${BAGS.map((b,i)=>`<button data-b="${i}" aria-pressed="${c===i}">${b[3]} ${b[0]} 주머니</button>`).join('')}<button data-b="-1" aria-pressed="${c<0}">걸지 않음</button></div><p>주머니에 “무게를 재면 상자가 열린다”고 적혀 있다.${S.login?' 이 용수철의 기록을 노트북에서 본 것 같다.':''}</p>`,()=>DA('[data-b]').forEach(b=>b.onclick=()=>{const t=dlg.scrollTop;c=+b.dataset.b;show();dlg.scrollTop=t}))};show()},
+safe(){S.safe?say('철제 상자는 비어 있다.'):lock('작은 철제 상자',`<p>숫자 칸 위에 표시가 있고, 오른쪽 끝에 “N”이라고 적혀 있다.</p><div class="dial" style="margin-bottom:0">${BAGS.map(b=>`<div style="font-size:30px;line-height:1;color:${b[2]}">${b[3]}</div>`).join('')}</div>`,BAGS.map(b=>b[1]).join(''),()=>{S.safe=1;got('철제 상자가 열렸다','상자 안에는… 고양이 간식? 참치 맛이다.')})},
+cat(){if(S.cat)return say('뉴턴이 골골거린다. 매일 밤 들리던 발소리의 주인이었다.');if(!S.safe)return say('차단기함 앞에서 두 눈이 빛난다. 다가가면 “하악!” 하고 막아선다. 좋아하는 것을 주면 비켜 줄까?');S.cat=1;got('소문의 발소리','간식을 내려놓자 검은 고양이가 사뿐히 내려왔다. 목걸이에 “뉴턴”이라고 적혀 있다. 이제 차단기함을 열 수 있다.')},
+breaker(){if(S.power)return say('차단기가 모두 올라가 있다. 전등은 과학실 앞쪽 스위치로 켜고 끈다.');if(!S.cat)return say('두 눈이 빛나는 무언가가 차단기함을 지키고 있다. 가까이 갈 수 없다.');if(!S.tank)return say('차단기함이 잠겨 있다. 열쇠가 필요하다.');let p=[];
+ open('차단기함',`<p>차단기 다섯 개가 모두 내려가 있다. 문 안쪽에 규칙이 붙어 있다.</p><ol><li>냉장고는 환풍기보다 나중에 올린다.</li><li>콘센트는 전자문 바로 다음에 올린다.</li><li>조명은 콘센트보다 나중에 올린다.</li><li>전자문을 맨 처음에 올리면 안 된다.</li><li>냉장고와 조명을 연달아 올리면 안 된다.</li></ol><div class="brk">${['조명','전자문','냉장고','환풍기','콘센트'].map(n=>`<button data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div><p class="say" role="status"></p>`,()=>{const q=DA('[data-n]'),m=D('.say');q.forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(p.includes(n))return;p.push(n);b.setAttribute('aria-pressed',true);m.textContent=p.join(' → ');if(p.length<5)return;if(p.join()===BRK.join()){S.power=S.light=1;got('전기가 들어왔다','전등이 환하게 켜지고 복도 문 번호판에도 불이 들어왔다. 그런데 소문 속의 “빛나는 숫자”는 어디 있을까?')}else{p=[];q.forEach(x=>x.setAttribute('aria-pressed',false));m.textContent='퍽! 차단기가 모두 내려갔다. 규칙을 다시 보자.'}})})}};
+
+/* ---------- 조작 ---------- */
+const act=e=>{if(film>=0)return;const x=e.target.closest?.('[data-h]');if(x)ACT[x.dataset.h]()};
+$('scene').onclick=act;$('scene').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-h]')){e.preventDefault();act(e)}};
+$('prev').onclick=()=>{S.wall=0;draw();say('과학실 앞쪽이다.')};$('skip').onclick=begin;$('next').onclick=()=>{if(film>=0)return play(film+1);S.wall=1;S.pose=S.pose<4?S.pose+1:S.pose===4?2:4;draw();say(S.power&&!S.light?'뒤쪽 벽에서도 무언가 빛나고 있다.':'과학실 뒤쪽이다.')};
+$('cover').onclick=e=>{const i=e.target.id;if(i==='calm'){scary^=1;try{scary?localStorage.removeItem(KEY+'-calm'):localStorage.setItem(KEY+'-calm','1')}catch{}draw();$('calm').focus();return}if(i==='start'||i==='again')play(0);if(i==='sum')open('오늘 쓴 힘',`<p>탈출하면서 이런 과학을 썼어요.</p><ul><li><strong>합력</strong>: 같은 방향의 힘은 더하고 반대 방향의 힘은 뺀다. 합력이 0이면 멈춰 있던 물체는 계속 멈춰 있다.</li><li><strong>마찰력</strong>: 물체가 무거울수록, 접촉면이 거칠수록 크다.</li><li><strong>부력</strong>: 물에 잠긴 부피가 클수록 크다.</li><li><strong>탄성력</strong>: 용수철이 늘어난 길이에 비례한다.</li></ul><h3>나몰라의 답안 다시 보기</h3><ol>${EXAM.map(q=>`<li>${q[3]?'':'(오답) '}${q[4]}</li>`).join('')}</ol>`)};
+$('bag').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=ITEMS[b.dataset.i];typeof x[2]==='function'?x[2]():open(x[0],`<p>${x[2]}</p>`)};
+$('memo').oninput=()=>{S.memo=$('memo').value;save()};
+$('hint').onclick=()=>{const k=step(),show=()=>{const n=S.lv[k]||0;open('힌트',HINT[k].slice(0,n).map(h=>`<p>${h}</p>`).join('')+(n<3?`<button class="go" id="more">${n===2?'정답 보기':n?'힌트 더 보기':'힌트 보기'}</button>`:''),()=>{const m=D('#more');if(m)m.onclick=()=>{S.lv[k]=n+1;S.hints++;save();show()}})};show()};
+$('reset').onclick=()=>open('처음부터 할까요?','<p>지금까지 푼 퍼즐과 메모가 모두 지워집니다.</p><button class="go" id="yes">처음부터 하기</button>',()=>D('#yes').onclick=()=>{dlg.close();play(0)});
+function boot(d){let o=d&&d.rot?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(o&&Array.isArray(o.rot))S={...fresh(),...o};$('memo').value=S.memo;draw();if(S.on)say('하던 곳에서 이어집니다.');
+ clearInterval(timer);timer=setInterval(()=>{if(S.on&&!S.done&&!document.hidden){S.t++;$('time').textContent=fmt(S.t);if(S.t%5===0)save()}},1000)}
+const hr=window.claude?.hot;hr?.snapshot?.(()=>S);
+hr?.ready?hr.ready(boot):boot(hr?.data);
+}</script>
+</body></html>
